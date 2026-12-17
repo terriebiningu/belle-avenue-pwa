@@ -4,4 +4,14 @@
 
 /* Slightly larger type for comfortable reading. */
 body{font-size:15px}.kicker{font-size:10px}.button{font-size:13px}.button.tiny{font-size:11px}.nav{font-size:15px}.summary-label{font-size:10px}.summary-card small{font-size:11px}.text-link{font-size:11px}.pay-who strong,.pay-side strong{font-size:12px}.pay-who small,.pay-side small,.person-info span,.breakdown-person small{font-size:10px}.empty p{font-size:12px}.quick-card p{font-size:11px}.person-foot{font-size:11px}.report-filters label{font-size:11px}.muted,.inline-note{font-size:11px}dialog label{font-size:11px}.fine{font-size:10px}.signature-label{font-size:11px}.preview-top{font-size:9px}.receipt-preview p strong{font-size:12px}.receipt-preview p small,.receipt-preview p span{font-size:10px}.receipt-preview .preview-purpose{font-size:11px}.receipt-parties small,.saved-sign small{font-size:9px}.receipt-parties strong{font-size:12px}.receipt-parties span{font-size:10px}.receipt-id{font-size:10px}.receipt-desc{font-size:13px}.receipt-date{font-size:11px}.mobile-nav .nav small{font-size:10px}.footnote,.footnote button{font-size:10px}
+/* Date-aware seasonal accents: quiet color shifts and a small emblem. */
+.brandmark{position:relative}.seasonal-badge{position:absolute;right:-8px;top:-8px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid #ffffff;background:#fffdf8;box-shadow:0 2px 7px #07182a38;font:14px 'Apple Color Emoji','Segoe UI Emoji',sans-serif;line-height:1}.seasonal-badge[hidden]{display:none}
+body[data-season="christmas"] .brandmark{border-color:#b54848;color:#e1c987}body[data-season="christmas"] .hero{background:linear-gradient(108deg,#163b32,#315947)}
+body[data-season="new-year"] .brandmark{border-color:#e4c86f;color:#f0d78e}body[data-season="new-year"] .hero{background:linear-gradient(108deg,#10233c,#3e4261)}
+body[data-season="valentines"] .brandmark{border-color:#d47a8d;color:#e6a3b1}body[data-season="valentines"] .hero{background:linear-gradient(108deg,#41263d,#70425a)}
+body[data-season="womens-day"] .brandmark{border-color:#bc8bd1;color:#d7b6e3}body[data-season="womens-day"] .hero{background:linear-gradient(108deg,#34294c,#57466f)}
+body[data-season="earth-day"] .brandmark{border-color:#79a775;color:#a5c28b}body[data-season="earth-day"] .hero{background:linear-gradient(108deg,#163a36,#3b6655)}
+body[data-season="lunar-new-year"] .brandmark{border-color:#d8564f;color:#f0cd77}body[data-season="lunar-new-year"] .hero{background:linear-gradient(108deg,#5a2028,#843a37)}
+body[data-season="easter"] .brandmark{border-color:#b3aa70;color:#d8ce93}body[data-season="easter"] .hero{background:linear-gradient(108deg,#344336,#59684c)}
+body[data-season="halloween"] .brandmark{border-color:#bd7a40;color:#e6a455}body[data-season="halloween"] .hero{background:linear-gradient(108deg,#30243c,#59415a)}
 
