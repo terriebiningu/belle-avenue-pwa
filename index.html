@@ -35,6 +35,7 @@
     <label>What is this payment for?<input id="paymentDescription" required maxlength="140" placeholder="e.g. House cleaning, 1–15 December"></label>
     <label>Date paid<input id="paymentDate" type="date" required></label>
     <input type="hidden" id="repeatPlanId">
+    <label class="repeat-toggle"><input id="oneOffPayment" type="checkbox" checked> <span>One-off payment</span></label>
     <label class="repeat-toggle"><input id="repeatPayment" type="checkbox"> <span>Repeating payment</span></label>
     <div id="repeatOptions" class="repeat-options" hidden><label>How often?<select id="repeatFrequency"><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select></label><p class="fine">Each time, record the payment and ask the receiver to sign a new receipt. Belle Avenue will show the next expected date; it will not send or make payments automatically.</p></div>
     <div class="receipt-preview" id="receiptPreview"></div>
@@ -50,5 +51,5 @@
   <dialog id="receiptDialog"><div class="receipt-dialog"><div class="dialog-heading"><div><p class="kicker">PAYMENT RECORDED</p><h2>Signed receipt</h2></div><button type="button" class="close" data-close="receiptDialog" aria-label="Close">×</button></div><div id="receiptBody"></div><div class="dialog-actions"><button type="button" class="button outline" data-close="receiptDialog">Done</button><a id="whatsappLink" class="button whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div><p class="fine">WhatsApp opens with the receipt message ready. Review and tap Send there to deliver it.</p></div></dialog>
   <dialog id="backupDialog"><form method="dialog"><div class="dialog-heading"><div><p class="kicker">YOUR DATA, YOUR CHOICE</p><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog" aria-label="Close">×</button></div><p class="muted">Download a backup of payer details, people, payments and signatures. Restoring replaces records on this device after you confirm.</p><div class="backup-actions"><button type="button" class="button primary" id="exportBtn">↓ &nbsp;Download backup</button><label class="button outline file-button">↑ &nbsp;Restore from file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div><p class="fine">No account, linked database or cloud sync. Keep your backup somewhere private; it includes signatures and phone numbers.</p></form></dialog>
 
-  <div id="toast" class="toast" role="status"></div><script src="app.js?v=6" defer></script>
+  <div id="toast" class="toast" role="status"></div><script src="app.js?v=7" defer></script>
 </body></html>
