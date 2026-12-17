@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10233c"><meta name="description" content="A private, on-device log of household service payments and signed receipts.">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Belle Avenue">
+  <title>Belle Avenue — Household payment receipts</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brandmark">B</span><span>Belle Avenue<small>HOUSEHOLD PAYMENTS</small></span></a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav active" data-view="home"><span>⌂</span>Dashboard</button>
+        <button class="nav" data-view="payments"><span>▤</span>Payments</button>
+        <button class="nav" data-view="people"><span>♙</span>People</button>
+        <button class="nav" data-view="reports"><span>▥</span>Reports</button>
+      </nav>
+      <div class="side-bottom"><div class="privacy"><span>▣</span><div><b>Private by design</b><small>Saved on this device</small></div></div><button id="backupOpen" class="backup-link">↥ &nbsp;Backup & restore</button><button id="settingsOpen" class="backup-link">⚙ &nbsp;Payer details</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="kicker" id="dateLabel"></p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><button class="button outline install" id="installBtn" hidden>Install app</button><button class="button primary" data-action="new-payment">＋ Record payment</button><div class="avatar" aria-label="Belle Avenue">BA</div></div></header>
+      <section id="content" aria-live="polite"></section>
+      <footer class="footnote">Payments and signatures stay in this browser on this device. <button id="backupOpen2">Back up your records</button></footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Main navigation"><button class="nav active" data-view="home"><span>⌂</span><small>Home</small></button><button class="nav" data-view="payments"><span>▤</span><small>Payments</small></button><button class="nav" data-view="people"><span>♙</span><small>People</small></button><button class="nav" data-view="reports"><span>▥</span><small>Reports</small></button></nav>
+
+  <dialog id="paymentDialog"><form id="paymentForm"><div class="dialog-heading"><div><p class="kicker">PAYMENT RECEIPT</p><h2>Record a household payment</h2></div><button type="button" class="close" data-close="paymentDialog" aria-label="Close">×</button></div>
+    <label>Person receiving payment<select id="payeeSelect" required></select></label><p class="inline-note">The receiver will see the payer, their own details, amount, description and date before signing.</p>
+    <div class="form-grid"><label>Amount<input id="paymentAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label><label>Currency<select id="paymentCurrency"><option>USD</option><option>ZWG</option><option>ZAR</option><option>GBP</option><option>EUR</option><option>BWP</option></select></label></div>
+    <label>What is this payment for?<input id="paymentDescription" required maxlength="140" placeholder="e.g. House cleaning, 1–15 December"></label>
+    <label>Date paid<input id="paymentDate" type="date" required></label>
+    <div class="receipt-preview" id="receiptPreview"></div>
+    <div class="signature-label"><span>Receiver’s signature</span><button type="button" class="text-action" id="clearSignature">Clear signature</button></div>
+    <canvas id="signaturePad" aria-label="Sign here to acknowledge receiving this payment"></canvas><p class="fine">Ask the person receiving the money to sign above on this device.</p>
+    <div class="dialog-actions"><button type="button" class="button outline" data-close="paymentDialog">Cancel</button><button class="button primary">Save signed receipt</button></div>
+  </form></dialog>
+
+  <dialog id="personDialog"><form id="personForm"><div class="dialog-heading"><div><p class="kicker">PEOPLE YOU PAY</p><h2 id="personDialogTitle">Add a person</h2></div><button type="button" class="close" data-close="personDialog" aria-label="Close">×</button></div><input type="hidden" id="personId"><label>Full name<input id="personName" required maxlength="100" placeholder="e.g. Tariro Moyo"></label><label>Phone number <span class="muted">(include country code for WhatsApp)</span><input id="personPhone" required type="tel" maxlength="24" placeholder="e.g. +263 77 123 4567"></label><label>Service / role<input id="personRole" maxlength="80" placeholder="e.g. Maid, gardener, plumber"></label><div class="dialog-actions"><button type="button" class="button outline" data-close="personDialog">Cancel</button><button class="button primary">Save person</button></div></form></dialog>
+
+  <dialog id="settingsDialog"><form id="settingsForm"><div class="dialog-heading"><div><p class="kicker">YOUR HOUSEHOLD</p><h2>Payer details</h2></div><button type="button" class="close" data-close="settingsDialog" aria-label="Close">×</button></div><p class="muted">This is the one payer shown on every receipt. You can edit it at any time.</p><label>Payer’s full name<input id="payerName" required maxlength="100" placeholder="e.g. Jane Moyo"></label><label>Payer’s phone number<input id="payerPhone" type="tel" maxlength="24" placeholder="e.g. +263 77 123 4567"></label><div class="dialog-actions"><button type="button" class="button outline" data-close="settingsDialog">Cancel</button><button class="button primary">Save payer details</button></div></form></dialog>
+
+  <dialog id="receiptDialog"><div class="receipt-dialog"><div class="dialog-heading"><div><p class="kicker">PAYMENT RECORDED</p><h2>Signed receipt</h2></div><button type="button" class="close" data-close="receiptDialog" aria-label="Close">×</button></div><div id="receiptBody"></div><div class="dialog-actions"><button type="button" class="button outline" data-close="receiptDialog">Done</button><a id="whatsappLink" class="button whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div><p class="fine">WhatsApp opens with the receipt message ready. Review and tap Send there to deliver it.</p></div></dialog>
+  <dialog id="backupDialog"><form method="dialog"><div class="dialog-heading"><div><p class="kicker">YOUR DATA, YOUR CHOICE</p><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog" aria-label="Close">×</button></div><p class="muted">Download a backup of payer details, people, payments and signatures. Restoring replaces records on this device after you confirm.</p><div class="backup-actions"><button type="button" class="button primary" id="exportBtn">↓ &nbsp;Download backup</button><label class="button outline file-button">↑ &nbsp;Restore from file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div><p class="fine">No account, linked database or cloud sync. Keep your backup somewhere private; it includes signatures and phone numbers.</p></form></dialog>
+
+  <div id="toast" class="toast" role="status"></div><script src="app.js" defer></script>
+</body></html>
+
