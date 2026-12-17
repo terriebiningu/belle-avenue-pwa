@@ -15,3 +15,59 @@ body[data-season="lunar-new-year"] .brandmark{border-color:#d8564f;color:#f0cd77
 body[data-season="easter"] .brandmark{border-color:#b3aa70;color:#d8ce93}body[data-season="easter"] .hero{background:linear-gradient(108deg,#344336,#59684c)}
 body[data-season="halloween"] .brandmark{border-color:#bd7a40;color:#e6a455}body[data-season="halloween"] .hero{background:linear-gradient(108deg,#30243c,#59415a)}
 
+/* Compact, viewport-safe mobile layout */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+.shell{width:100%;min-width:0}
+.main{display:flex;flex-direction:column;width:calc(100% - 252px);min-width:0;min-height:100vh;min-height:100dvh}
+#content{flex:1;width:100%;min-width:0}
+.summary-card,.panel,.payment-row,.person-card,.report-filters>*{min-width:0}
+.footnote{margin-top:auto}
+.screen-actions{display:flex;justify-content:flex-end;margin:0 0 10px}
+@media(max-width:960px){.main{width:calc(100% - 218px)}}
+@media(max-width:620px){
+  html,body{overflow-x:hidden}
+  .main{width:100%;min-height:100vh;min-height:100dvh;padding:16px 16px calc(94px + env(safe-area-inset-bottom))}
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin-bottom:14px;min-width:0}
+  .topbar>div:first-child{min-width:0}
+  #dateLabel{font-size:9px;letter-spacing:.7px;white-space:nowrap}
+  .topbar h1{font-size:24px;white-space:nowrap}
+  .top-actions{gap:6px;min-width:0;flex-wrap:nowrap}
+  .top-actions>.button.install{display:none!important}
+  .top-actions>.button.primary{padding:9px 10px;font-size:12px;line-height:1.2;white-space:nowrap}
+  .avatar{width:34px;height:34px;flex:0 0 34px}
+  .summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0 12px}
+  .summary-card{padding:13px 12px;min-height:94px}
+  .summary-label{font-size:9px;letter-spacing:.35px}
+  .summary-value{font-size:clamp(18px,5vw,22px);margin:8px 0 2px;overflow-wrap:anywhere}
+  .summary-name{font-size:15px;margin:9px 0 2px;overflow-wrap:anywhere}
+  .panel{padding:14px;margin-bottom:10px}
+  .panel-heading{gap:8px;margin-bottom:8px}
+  .payment-row{grid-template-columns:32px minmax(0,1fr) auto;gap:7px;padding:10px 0}
+  .pay-who,.pay-side{min-width:0}
+  .pay-who strong,.pay-who small{overflow-wrap:anywhere}
+  .pay-side strong,.pay-side small{overflow-wrap:anywhere}
+  .payment-row .button{grid-column:2/4;justify-self:end}
+  .screen-actions{justify-content:stretch;margin:0 0 10px}
+  .screen-actions .button{width:100%}
+  .person-heading{align-items:center}
+  .person-heading .inline-actions{flex-direction:row;gap:3px;flex:0 0 auto}
+  .person-info{overflow-wrap:anywhere}
+  .person-foot{gap:8px;flex-wrap:wrap}
+  .report-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+  .report-filters label{min-width:0}
+  .report-filters select{width:100%;min-width:0}
+  .report-summary{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:8px;margin:0 0 10px}
+  .report-summary .summary-card{padding:13px 11px}
+  .report-summary .summary-label{line-height:1.35}
+  .footnote{font-size:9px;line-height:1.5;margin-top:auto;padding:11px 0 8px;overflow-wrap:anywhere}
+  .footnote button{font-size:9px}
+  .quick-grid{gap:0;margin-top:8px}
+  .quick-card{padding:13px}
+  .mobile-nav{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .mobile-nav .nav{min-width:0;flex:1}
+  dialog{width:calc(100% - 20px);max-width:440px;max-height:calc(100dvh - 24px)}
+  dialog form,.receipt-dialog{padding:16px}
+  input,select,textarea{max-width:100%;min-width:0}
+}
+
