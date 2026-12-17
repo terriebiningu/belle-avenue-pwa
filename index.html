@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#10233c"><meta name="description" content="A private, on-device log of household service payments and signed receipts.">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Belle Avenue">
   <title>Belle Avenue — Household payment receipts</title>
-  <link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="stylesheet" href="styles.css?v=3">
+  <link rel="manifest" href="manifest.webmanifest?v=2"><link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png?v=2"><link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div class="shell">
@@ -45,6 +45,6 @@
   <dialog id="receiptDialog"><div class="receipt-dialog"><div class="dialog-heading"><div><p class="kicker">PAYMENT RECORDED</p><h2>Signed receipt</h2></div><button type="button" class="close" data-close="receiptDialog" aria-label="Close">×</button></div><div id="receiptBody"></div><div class="dialog-actions"><button type="button" class="button outline" data-close="receiptDialog">Done</button><a id="whatsappLink" class="button whatsapp" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div><p class="fine">WhatsApp opens with the receipt message ready. Review and tap Send there to deliver it.</p></div></dialog>
   <dialog id="backupDialog"><form method="dialog"><div class="dialog-heading"><div><p class="kicker">YOUR DATA, YOUR CHOICE</p><h2>Backup & restore</h2></div><button type="button" class="close" data-close="backupDialog" aria-label="Close">×</button></div><p class="muted">Download a backup of payer details, people, payments and signatures. Restoring replaces records on this device after you confirm.</p><div class="backup-actions"><button type="button" class="button primary" id="exportBtn">↓ &nbsp;Download backup</button><label class="button outline file-button">↑ &nbsp;Restore from file<input type="file" id="importFile" accept="application/json,.json" hidden></label></div><p class="fine">No account, linked database or cloud sync. Keep your backup somewhere private; it includes signatures and phone numbers.</p></form></dialog>
 
-  <div id="toast" class="toast" role="status"></div><script src="app.js?v=3" defer></script>
+  <div id="toast" class="toast" role="status"></div><script src="app.js?v=4" defer></script>
 </body></html>
 
